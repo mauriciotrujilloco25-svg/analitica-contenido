@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Analytics | Dashboard Premium</title>
+    <!-- Google Fonts: Outfit (modern display) & Inter (clean UI text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Estilos -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- ApexCharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar lateral premium -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" class="brand-icon">
+                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                    <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                </svg>
+                <h2>Content<span>IA</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="menu-btn active" data-tab="upload" id="btn-upload">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                    <span>Cargar Datos</span>
+                </button>
+                <button class="menu-btn" data-tab="consolidated" id="btn-consolidated">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>Consolidado</span>
+                </button>
+                
+                <div class="menu-label">Canales Sociales</div>
+                <button class="menu-btn" data-tab="facebook" id="btn-fb">
+                    <span class="dot fb-dot"></span>
+                    <span>Facebook</span>
+                </button>
+                <button class="menu-btn" data-tab="instagram" id="btn-ig">
+                    <span class="dot ig-dot"></span>
+                    <span>Instagram</span>
+                </button>
+                <button class="menu-btn" data-tab="linkedin" id="btn-li">
+                    <span class="dot li-dot"></span>
+                    <span>LinkedIn</span>
+                </button>
+                <button class="menu-btn" data-tab="tiktok" id="btn-tt">
+                    <span class="dot tt-dot"></span>
+                    <span>TikTok</span>
+                </button>
+                
+                <div class="menu-label">Analítica e Insights</div>
+                <button class="menu-btn" data-tab="kpis" id="btn-kpi">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>Semáforo KPIs</span>
+                </button>
+                <button class="menu-btn" data-tab="insights" id="btn-insights">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .5 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>
+                    <span>Insights y Reporte</span>
+                </button>
+                <button class="menu-btn" data-tab="integrations" id="btn-integrations">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span>Integraciones</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>Mauricio - FGS Analytics</p>
+                <span class="badge">Versión 1.0.0</span>
+            </div>
+        </aside>
+
+        <!-- Main content principal -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h1 id="page-title">Carga de Datos de Redes Sociales</h1>
+                    <p id="page-subtitle">Sube los reportes analíticos CSV/XLS para estandarizar la información.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="btn-generate-mock">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 8px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        Generar Datos Muestra
+                    </button>
+                    <button class="btn btn-primary" id="btn-export-pdf">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                        Exportar Reporte PDF
+                    </button>
+                </div>
+            </header>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA: CARGA DE ARCHIVOS -->
+            <!-- ========================================== -->
+            <section class="tab-pane active" id="tab-upload">
+                <div class="alert alert-info">
+                    <strong>¡Bienvenido!</strong> Suba los archivos de cada red social para poblar el dashboard o haga clic en <strong>"Generar Datos Muestra"</strong> en la esquina superior derecha para ver el dashboard cargado con datos realistas e interactivos de forma instantánea.
+                </div>
+                
+                <div class="upload-grid">
+                    <!-- Facebook Upload -->
+                    <div class="upload-card card-fb">
+                        <div class="card-glow"></div>
+                        <div class="upload-header">
+                            <span class="badge badge-fb">Facebook</span>
+                            <h3>Reporte de Contenidos</h3>
+                        </div>
+                        <div class="drop-zone" id="dropzone-facebook">
+                            <input type="file" id="file-facebook" accept=".csv, .xlsx, .xls" hidden>
+                            <div class="drop-zone-content">
+                                <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="1.5" fill="none" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                                <p class="drop-text">Arrastra el CSV de Facebook aquí o <span>haz clic</span></p>
+                                <p class="file-info">Formatos soportados: CSV, XLSX</p>
+                            </div>
+                        </div>
+                        <div class="upload-status" id="status-facebook">Sin archivo cargado</div>
+                    </div>
+                    
+                    <!-- Instagram Upload -->
+                    <div class="upload-card card-ig">
+                        <div class="card-glow"></div>
+                        <div class="upload-header">
+                            <span class="badge badge-ig">Instagram</span>
+                            <h3>Reporte de Contenidos</h3>
+                        </div>
+                        <div class="drop-zone" id="dropzone-instagram">
+                            <input type="file" id="file-instagram" accept=".csv, .xlsx, .xls" hidden>
+                            <div class="drop-zone-content">
+                                <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="1.5" fill="none" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                                <p class="drop-text">Arrastra el CSV de Instagram aquí o <span>haz clic</span></p>
+                                <p class="file-info">Formatos soportados: CSV, XLSX</p>
+                            </div>
+                        </div>
+                        <div class="upload-status" id="status-instagram">Sin archivo cargado</div>
+                    </div>
+                    
+                    <!-- LinkedIn Upload -->
+                    <div class="upload-card card-li">
+                        <div class="card-glow"></div>
+                        <div class="upload-header">
+                            <span class="badge badge-li">LinkedIn</span>
+                            <h3>Reporte de Rendimiento</h3>
+                        </div>
+                        <div class="drop-zone" id="dropzone-linkedin">
+                            <input type="file" id="file-linkedin" accept=".csv, .xlsx, .xls" hidden>
+                            <div class="drop-zone-content">
+                                <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="1.5" fill="none" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                                <p class="drop-text">Arrastra el .XLSX de LinkedIn aquí o <span>haz clic</span></p>
+                                <p class="file-info">Guardrail: Debe contener Hoja 1 e Indicadores</p>
+                            </div>
+                        </div>
+                        <div class="upload-status" id="status-linkedin">Sin archivo cargado</div>
+                    </div>
+                    
+                    <!-- TikTok Upload -->
+                    <div class="upload-card card-tt">
+                        <div class="card-glow"></div>
+                        <div class="upload-header">
+                            <span class="badge badge-tt">TikTok</span>
+                            <h3>Reporte Diario</h3>
+                        </div>
+                        <div class="drop-zone" id="dropzone-tiktok">
+                            <input type="file" id="file-tiktok" accept=".csv, .xlsx, .xls" hidden>
+                            <div class="drop-zone-content">
+                                <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="1.5" fill="none" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                                <p class="drop-text">Arrastra el CSV de TikTok aquí o <span>haz clic</span></p>
+                                <p class="file-info">Guardrail: Rendimiento distribuido por días</p>
+                            </div>
+                        </div>
+                        <div class="upload-status" id="status-tiktok">Sin archivo cargado</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA: CONSOLIDADO GENERAL -->
+            <!-- ========================================== -->
+            <section class="tab-pane" id="tab-consolidated">
+                <!-- Tarjetas de KPIs Generales consolidados -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper" style="background: rgba(147, 51, 234, 0.1); color: #a855f7;">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <div class="kpi-info">
+                            <span>Impresiones Totales</span>
+                            <h3 id="stat-total-impressions">0</h3>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="kpi-info">
+                            <span>Alcance Promedio</span>
+                            <h3 id="stat-avg-reach">0</h3>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                        </div>
+                        <div class="kpi-info">
+                            <span>Interacciones Totales</span>
+                            <h3 id="stat-total-interactions">0</h3>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        </div>
+                        <div class="kpi-info">
+                            <span>Tasa de Engagement Promedio</span>
+                            <h3 id="stat-avg-er">0.00%</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráficos del consolidado -->
+                <div class="chart-grid">
+                    <div class="chart-card">
+                        <h3>Distribución de Interacciones por Canal</h3>
+                        <div id="chart-interactions-distribution"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Impresiones y Alcance por Canal</h3>
+                        <div id="chart-impressions-comparison"></div>
+                    </div>
+                </div>
+
+                <!-- Tabla resumen consolidado -->
+                <div class="table-container">
+                    <h3>Resumen General de Rendimiento</h3>
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>Red Social</th>
+                                <th>Impresiones</th>
+                                <th>Alcance Promedio</th>
+                                <th>Interacciones Totales</th>
+                                <th>Engagement Rate Promedio</th>
+                                <th>Eficiencia del Canal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-consolidated">
+                            <tr>
+                                <td colspan="6" class="text-center">Sube archivos o haz clic en "Generar Datos Muestra" para ver la información.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA: DETALLE DE FACEBOOK -->
+            <!-- ========================================== -->
+            <section class="tab-pane" id="tab-facebook">
+                <div class="network-header fb-gradient">
+                    <div class="network-brand">
+                        <span class="net-icon">F</span>
+                        <div>
+                            <h2>Facebook Performance</h2>
+                            <p>Análisis de contenidos publicados</p>
+                        </div>
+                    </div>
+                    <div class="network-summary-stats">
+                        <div>
+                            <span>Interacciones</span>
+                            <strong id="fb-summary-interactions">0</strong>
+                        </div>
+                        <div>
+                            <span>Engagement Promedio</span>
+                            <strong id="fb-summary-er">0.00%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top 2 & Bottom 2 (Tarea 2) -->
+                <div class="ranking-section">
+                    <h3>Contenidos Más y Menos Relevantes</h3>
+                    <div class="ranking-grid">
+                        <div class="ranking-column">
+                            <h4 class="rank-title rank-top">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                TOP 2 - Más Relevantes
+                            </h4>
+                            <div class="ranking-cards-container" id="fb-top-container"></div>
+                        </div>
+                        <div class="ranking-column">
+                            <h4 class="rank-title rank-bottom">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M10 15v4a3 3 0 0 0 6 0v-4M10 9l3 3 3-3M13 12V3"/></svg>
+                                BOTTOM 2 - Menos Relevantes
+                            </h4>
+                            <div class="ranking-cards-container" id="fb-bottom-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de todos los contenidos -->
+                <div class="table-container">
+                    <h3>Detalle de Contenidos Facebook (Estandarizado)</h3>
+                    <div class="table-actions">
+                        <input type="text" class="search-input" id="fb-search" placeholder="Filtrar por copy o formato...">
+                    </div>
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>Rango</th>
+                                <th>Contenido / Copy</th>
+                                <th>Formato</th>
+                                <th>Tema</th>
+                                <th>Impresiones</th>
+                                <th>Alcance</th>
+                                <th>Interacciones</th>
+                                <th>ER %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fb-posts-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA: DETALLE DE INSTAGRAM -->
+            <!-- ========================================== -->
+            <section class="tab-pane" id="tab-instagram">
+                <div class="network-header ig-gradient">
+                    <div class="network-brand">
+                        <span class="net-icon">I</span>
+                        <div>
+                            <h2>Instagram Performance</h2>
+                            <p>Análisis de publicaciones y Reels</p>
+                        </div>
+                    </div>
+                    <div class="network-summary-stats">
+                        <div>
+                            <span>Interacciones</span>
+                            <strong id="ig-summary-interactions">0</strong>
+                        </div>
+                        <div>
+                            <span>Engagement Promedio</span>
+                            <strong id="ig-summary-er">0.00%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ranking-section">
+                    <h3>Contenidos Más y Menos Relevantes</h3>
+                    <div class="ranking-grid">
+                        <div class="ranking-column">
+                            <h4 class="rank-title rank-top">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                TOP 2 - Más Relevantes
+                            </h4>
+                            <div class="ranking-cards-container" id="ig-top-container"></div>
+                        </div>
+                        <div class="ranking-column">
+                            <h4 class="rank-title rank-bottom">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M10 15v4a3 3 0 0 0 6 0v-4M10 9l3 3 3-3M13 12V3"/></svg>
+                                BOTTOM 2 - Menos Relevantes
+                            </h4>
+                            <div class="ranking-cards-container" id="ig-bottom-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>Detalle de Contenidos Instagram</h3>
+                    <div class="table-actions">
+                        <input type="text" class="search-input" id="ig-search" placeholder="Filtrar por caption o formato...">
+                    </div>
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>Rango</th>
+                                <th>Contenido / Copy</th>
+                                <th>Formato</th>
+                                <th>Tema</th>
+                                <th>Impresiones</th>
+                                <th>Alcance</th>
+                                <th>Interacciones</th>
+                                <th>ER %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ig-posts-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA: DETALLE DE LINKEDIN -->
+            <!-- ========================================== -->
+            <section class="tab-pane" id="tab-linkedin">
+                <div class="network-header li-gradient">
+                    <div class="network-brand">
+                        <span class="net-icon">In</span>
+                        <div>
+                            <h2>LinkedIn Performance</h2>
+                            <p>Análisis corporativo y KPIs diarios</p>
+                        </div>
+                    </div>
+                    <div class="network-summary-stats">
+                        <div>
+                            <span>Interacciones</span>
+                            <strong id="li-summary-interactions">0</strong>
+                        </div>
+                        <div>
+                            <span>Engagement Promedio</span>
+                            <strong id="li-summary-er">0.00%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ranking-section">
+                    <h3>Contenidos Más y Menos Relevantes</h3>
+                    <div class="ranking-grid">
+                        <div class="ranking-column">
+                            <h4 class="rank-title rank-top">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                TOP 2 - Más Relevantes
+                            </h4>
+                            <div class="ranking-cards-container" id="li-top-container"></div>
+                        </div>
+                        <div class="ranking-column">
+                            <h4 class="rank-title rank-bottom">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M10 15v4a3 3 0 0 0 6 0v-4M10 9l3 3 3-3M13 12V3"/></svg>
+                                BOTTOM 2 - Menos Relevantes
+                            </h4>
+                            <div class="ranking-cards-container" id="li-bottom-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>Detalle de Contenidos LinkedIn</h3>
+                    <div class="table-actions">
+                        <input type="text" class="search-input" id="li-search" placeholder="Filtrar publicaciones...">
+                    </div>
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>Rango</th>
+                                <th>Publicación</th>
+                                <th>Formato</th>
+                                <th>Tema</th>
+                                <th>Impresiones</th>
+                                <th>Clics</th>
+                                <th>Interacciones</th>
+                                <th>ER %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="li-posts-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA: DETALLE DE TIKTOK -->
+            <!-- ========================================== -->
+            <section class="tab-pane" id="tab-tiktok">
+                <div class="network-header tt-gradient">
+                    <div class="network-brand">
+                        <span class="net-icon">T</span>
+                        <div>
+                            <h2>TikTok Performance</h2>
+                            <p>Análisis diario de visualizaciones</p>
+                        </div>
+                    </div>
+                    <div class="network-summary-stats">
+                        <div>
+                            <span>Interacciones</span>
+                            <strong id="tt-summary-interactions">0</strong>
+                        </div>
+                        <div>
+                            <span>Engagement Promedio</span>
+                            <strong id="tt-summary-er">0.00%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TikTok Nota de Guardrail -->
+                <div class="alert alert-info" style="margin-top: 20px;">
+                    <strong>Nota (Guardrail Tarea 1):</strong> TikTok se procesa a nivel de rendimiento consolidado diario por días en el período seleccionado, ya que el reporte estándar de la plataforma no incluye rendimientos individuales por contenido.
+                </div>
+
+                <div class="ranking-section">
+                    <h3>Días con Mayor Rendimiento (Top)</h3>
+                    <div class="ranking-grid">
+                        <div class="ranking-column">
+                            <h4 class="rank-title rank-top">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                TOP 2 - Días con Mayor Interacción
+                            </h4>
+                            <div class="ranking-cards-container" id="tt-top-container"></div>
+                        </div>
+                        <div class="ranking-column">
+                            <h4 class="rank-title rank-bottom">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M10 15v4a3 3 0 0 0 6 0v-4M10 9l3 3 3-3M13 12V3"/></svg>
+                                BOTTOM 2 - Días con Menor Interacción
+                            </h4>
+                            <div class="ranking-cards-container" id="tt-bottom-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>Rendimiento Diario Estandarizado TikTok</h3>
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th>Día</th>
+                                <th>Fecha</th>
+                                <th>Visualizaciones (Views)</th>
+                                <th>Me gusta</th>
+                                <th>Comentarios</th>
+                                <th>Compartidos</th>
+                                <th>Guardados</th>
+                                <th>Interacciones</th>
+                                <th>ER %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tt-posts-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA: SEMÁFORO DE KPIS -->
+            <!-- ========================================== -->
+            <section class="tab-pane" id="tab-kpis">
+                <div class="kpi-header-block">
+                    <h2>Correlación de KPIs vs Desempeño</h2>
+                    <p>Tabla comparativa automática para contrastar metas mensuales con resultados de analítica real.</p>
+                </div>
+                
+                <div class="kpi-controls">
+                    <button class="btn btn-secondary" id="btn-edit-kpi-targets">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 8px;"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        Modificar Metas de KPIs
+                    </button>
+                </div>
+
+                <!-- Contenedor del Semáforo -->
+                <div class="kpi-analysis-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div class="table-container" style="margin-top: 0;">
+                        <h3>Semáforo Mensual de Desempeño</h3>
+                        <table class="premium-table" id="table-kpi-fulfillment">
+                            <thead>
+                                <tr>
+                                    <th>Red</th>
+                                    <th>Categoría KPI</th>
+                                    <th>Métrica</th>
+                                    <th>Meta (Target)</th>
+                                    <th>Resultado Real</th>
+                                    <th>Cumplimiento %</th>
+                                    <th>Semáforo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kpi-fulfillment-tbody">
+                                <tr>
+                                    <td colspan="7" class="text-center">Sube archivos o haz clic en "Generar Datos Muestra" para evaluar los KPIs.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="kpi-highlights">
+                        <div class="highlight-card success-card">
+                            <h4>🚀 KPIs Fuertes (Sobrecumplidos)</h4>
+                            <div class="highlight-list" id="kpi-strong-list">
+                                <p class="placeholder-text">Suba datos para ver sus fortalezas del mes.</p>
+                            </div>
+                        </div>
+
+                        <div class="highlight-card danger-card" style="margin-top: 20px;">
+                            <h4>⚠️ KPIs Críticos (Por Debajo)</h4>
+                            <div class="highlight-list" id="kpi-critical-list">
+                                <p class="placeholder-text">Suba datos para ver sus vulnerabilidades.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal de edición de Targets de KPIs -->
+                <div class="modal" id="modal-edit-kpis">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Ajustar Metas Mensuales de KPIs</h3>
+                            <button class="close-btn" id="modal-close-btn">&times;</button>
+                        </div>
+                        <div class="modal-body" id="modal-body-kpis">
+                            <!-- Inyectado dinámicamente -->
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" id="btn-cancel-kpis">Cancelar</button>
+                            <button class="btn btn-primary" id="btn-save-kpis">Guardar Cambios</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA: INSIGHTS & ACCIONABLES -->
+            <!-- ========================================== -->
+            <section class="tab-pane" id="tab-insights">
+                <div class="insights-top-banner">
+                    <h2>Análisis de Patrones, Insights y Accionables</h2>
+                    <p>Módulo interactivo para estructurar conclusiones y recomendaciones de negocio.</p>
+                </div>
+
+                <div class="insights-editor-layout">
+                    <!-- Insights Automáticos -->
+                    <div class="insights-panel">
+                        <h3>💡 Insights Detectados Automáticamente</h3>
+                        <div class="insights-list" id="auto-insights-container">
+                            <p class="placeholder-text">No hay insights cargados. Sube archivos de analítica para activar el motor automático.</p>
+                        </div>
+                    </div>
+
+                    <!-- Recomendaciones Estratégicas Personalizables -->
+                    <div class="recommendations-panel">
+                        <h3>📝 Accionables Estratégicos (Para Presentación de Cliente)</h3>
+                        <p class="section-subtitle">Edita, añade o elimina las directrices finales que irán al reporte PDF de clientes.</p>
+                        
+                        <div class="custom-rec-list" id="custom-rec-container">
+                            <!-- Inyectado dinámicamente -->
+                        </div>
+                        
+                        <button class="btn btn-secondary" id="btn-add-rec" style="margin-top: 15px; width: 100%;">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" style="margin-right: 8px;"><path d="M12 5v14M5 12h14"/></svg>
+                            Agregar Recomendación Personalizada
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PESTAÑA: INTEGRACIONES (BIGQUERY / SPROUT) -->
+            <!-- ========================================== -->
+            <section class="tab-pane" id="tab-integrations">
+                <div class="integrations-banner">
+                    <h2>Vínculo Directo y Conectividad</h2>
+                    <p>Evita las cargas manuales de CSVs automatizando el flujo con BigQuery y Sprout Social.</p>
+                </div>
+
+                <div class="integrations-grid">
+                    <!-- BigQuery Card -->
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <div class="integration-logo bq-logo">BQ</div>
+                            <div>
+                                <h3>Google BigQuery</h3>
+                                <span class="badge badge-inactive" id="bq-status">Desconectado</span>
+                            </div>
+                        </div>
+                        <p class="integration-desc">Cargue las métricas estandarizadas a tablas de almacenamiento en la nube o lea directamente de su Data Lake corporativo.</p>
+                        
+                        <div class="integration-form">
+                            <div class="form-group">
+                                <label for="bq-credentials">Credenciales Cuenta de Servicio (JSON Key)</label>
+                                <textarea id="bq-credentials" placeholder="Pega el contenido JSON de tu Service Account aquí..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="bq-dataset">ID Conjunto de Datos (Dataset)</label>
+                                <input type="text" id="bq-dataset" placeholder="ej: analitica_redes_fgs">
+                            </div>
+                            <div class="form-row">
+                                <button class="btn btn-secondary" id="btn-test-bq">Probar Conexión</button>
+                                <button class="btn btn-primary" id="btn-sync-bq" disabled>Sincronizar Datos</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sprout Social Card -->
+                    <div class="integration-card">
+                        <div class="integration-header">
+                            <div class="integration-logo sprout-logo">S</div>
+                            <div>
+                                <h3>Sprout Social API</h3>
+                                <span class="badge badge-inactive" id="sprout-status">Desconectado</span>
+                            </div>
+                        </div>
+                        <p class="integration-desc">Extraiga el listado de publicaciones y métricas de rendimiento por rango de fechas directo desde los conectores del API de Sprout.</p>
+                        
+                        <div class="integration-form">
+                            <div class="form-group">
+                                <label for="sprout-token">API Bearer Token de Sprout Social</label>
+                                <input type="password" id="sprout-token" placeholder="Introduce tu Token de Acceso Sprout Social...">
+                                <small>Para pruebas rápidas ingresa: <code>sprout_test_token</code></small>
+                            </div>
+                            <div class="form-row" style="margin-top: 54px;">
+                                <button class="btn btn-secondary" id="btn-test-sprout">Probar Conexión</button>
+                                <button class="btn btn-primary" id="btn-fetch-sprout" disabled>Importar Métricas</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Contenedor del reporte PDF / Modo Impresión (Tarea 2) -->
+    <div id="print-report-container" class="print-only">
+        <!-- Renderizado dinámico en JS cuando se pulsa "Exportar Reporte PDF" -->
+    </div>
+
+    <!-- Script de lógica -->
+    <script src="app.js"></script>
+</body>
+</html>
